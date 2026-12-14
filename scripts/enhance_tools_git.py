@@ -20,6 +20,10 @@ OUTPUT_FILE = os.path.join(BASE_DIR, "data_enhanced.json")
 GITHUB_API = "https://api.github.com/repos"
 GITLAB_API = "https://gitlab.com/api/v4/projects"
 HEADERS = {"Accept": "application/vnd.github.v3+json"}
+# Optional token raises GitHub's rate limit (5000/hr vs 60/hr unauthenticated).
+_GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
+if _GITHUB_TOKEN:
+    HEADERS["Authorization"] = f"token {_GITHUB_TOKEN}"
 RATE_LIMIT_WAIT = 60  # seconds
 MAX_RETRIES = 3
 

@@ -63,7 +63,7 @@ Type `Tool-X` or `toolx` from anywhere in your terminal to open Tool-X.
 ------------------------------------------------------------------------
 
 ## Acknowledgments
-Tool-X was originally created by [rajkumardusad]. This version includes modifications and new features by [nxpkg].
+Tool-X was originally created by [threatcode]. This version includes modifications and new features by [nxpkg].
 
 ## License
 This project is dual-licensed under the terms of the MIT License and the GNU General Public License v3.0 (GPL-3.0). You may choose either license to govern your use of this project. See the `LICENSE` file for details.

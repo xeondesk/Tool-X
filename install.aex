@@ -14,7 +14,7 @@ else
     if [ -e /usr/bin/apt-get ];then
       if [ ! -e /usr/bin/python3 ];then
        apt-get update
-       apt -get upgrade -y
+       apt-get upgrade -y
        apt-get install python -y
        apt-get install python3 -y
       fi

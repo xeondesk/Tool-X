@@ -8,7 +8,7 @@ red="\033[1;31m"
 green="\033[1;32m"
 yellow="\033[1;33m"
 blue="\033[1;34m"
-violate="\033[1;37m"
+violet="\033[1;37m"
 nc="\033[00m"
 
 class main:
@@ -21,7 +21,7 @@ class main:
       logo.install_tools()
       print(f"\007")
       for tool_name in tool.names:
-        print (f" {green}[ {violate}{num} {green}] {yellow}Install {green}{tool_name}{nc}")
+        print (f" {green}[ {violet}{num} {green}] {yellow}Install {green}{tool_name}{nc}")
         num+=1
       print(f"")
       logo.back()
@@ -37,10 +37,10 @@ class main:
             print(f"{green}Installing ....{nc}")
             tool.install(tool.names[int(cmd)-1])
           else:
-            print(f"\007{red}Sorry,{violate} '{cmd}' {blue}: {red}invalid input !!{nc}")
+            print(f"\007{red}Sorry,{violet} '{cmd}' {blue}: {red}invalid input !!{nc}")
             sleep(1)
         except ValueError:
-          print(f"\007{red}Sorry,{violate} '{cmd}' {blue}: {red}invalid input !!{nc}")
+          print(f"\007{red}Sorry,{violet} '{cmd}' {blue}: {red}invalid input !!{nc}")
           sleep(1)
 
   def category(self):
@@ -52,7 +52,7 @@ class main:
       logo.tool_header()
       print(f"")
       for cat in tool.category:
-        print (f"  {green}[ {violate}{num} {green}] {yellow}{tool.category_data[cat]}{nc}")
+        print (f"  {green}[ {violet}{num} {green}] {yellow}{tool.category_data[cat]}{nc}")
         num+=1
       print(f"")
       logo.back()
@@ -74,7 +74,7 @@ class main:
               for i in tool.names:
                 if tool.category[int(cmd)-1] in tool.data[i]["category"]:
                   tmp_cat_tool.append(tool.data[i]['name'])
-                  print(f" {green}[ {violate}{cnt} {green}] {yellow}Install {green}{tool.data[i]['name']}{nc}")
+                  print(f" {green}[ {violet}{cnt} {green}] {yellow}Install {green}{tool.data[i]['name']}{nc}")
                   cnt+=1
               print(f"")
               logo.back()
@@ -90,16 +90,16 @@ class main:
                     print(f"{green}Installing ....{nc}")
                     tool.install(tmp_cat_tool[int(tcmd)-1])
                   else:
-                    print(f"\007{red}Sorry,{violate} '{tcmd}' {blue}: {red}invalid input !!{nc}")
+                    print(f"\007{red}Sorry,{violet} '{tcmd}' {blue}: {red}invalid input !!{nc}")
                     sleep(1)
                 except ValueError:
-                  print(f"\007{red}Sorry,{violate} '{tcmd}' {blue}: {red}invalid input !!{nc}")
+                  print(f"\007{red}Sorry,{violet} '{tcmd}' {blue}: {red}invalid input !!{nc}")
                   sleep(1)
           else:
-            print(f"\007{red}Sorry,{violate} '{cmd}' {blue}: {red}invalid input !!{nc}")
+            print(f"\007{red}Sorry,{violet} '{cmd}' {blue}: {red}invalid input !!{nc}")
             sleep(1)
         except ValueError:
-          print(f"\007{red}Sorry,{violate} '{cmd}' {blue}: {red}invalid input !!{nc}")
+          print(f"\007{red}Sorry,{violet} '{cmd}' {blue}: {red}invalid input !!{nc}")
           sleep(1)
 
   def update(self):
@@ -110,15 +110,16 @@ class main:
       if cmd=="1":
         system=sys()
         if system.connection():
+          repo_url = system.origin_url() or "https://github.com/threatcode/Tool-X.git"
           os.system("clear")
           logo.updating()
           if system.sudo != None:
             if os.path.exists(system.home+"/Tool-X"):
               pass
             else:
-              os.system(system.sudo+" git clone https://github.com/rajkumardusad/Tool-X.git "+system.home+"/Tool-X")
+              system.run(["git", "clone", repo_url, system.home+"/Tool-X"])
             if os.path.exists(system.home+"/Tool-X/install.aex"):
-              os.system("cd "+system.home+"/Tool-X && "+system.sudo+" sh install.aex")
+              system.run(["sh", "install.aex"], cwd=system.home+"/Tool-X")
               if os.path.exists(system.bin+"/Tool-X") and os.path.exists(system.conf_dir+"/Tool-X"):
                 os.system("clear")
                 logo.updated()
@@ -135,9 +136,9 @@ class main:
             if os.path.exists(system.home+"/Tool-X"):
               pass
             else:
-              os.system("git clone https://github.com/rajkumardusad/Tool-X.git "+system.home+"/Tool-X")
+              system.run(["git", "clone", repo_url, system.home+"/Tool-X"], use_sudo=False)
             if os.path.exists(system.home+"/Tool-X/install.aex"):
-              os.system("cd "+system.home+"/Tool-X && sh install.aex")
+              system.run(["sh", "install.aex"], cwd=system.home+"/Tool-X", use_sudo=False)
               if os.path.exists(system.bin+"/Tool-X") and os.path.exists(system.conf_dir+"/Tool-X"):
                 os.system("clear")
                 logo.updated()
@@ -158,7 +159,7 @@ class main:
         self.menu()
         break
       else:
-        print(f"\007{red}Sorry,{violate} '{cmd}' {blue}: {red}invalid input !!{nc}")
+        print(f"\007{red}Sorry,{violet} '{cmd}' {blue}: {red}invalid input !!{nc}")
         sleep(1)
 
   def about(self):
@@ -171,7 +172,6 @@ class main:
       self.menu()
       break
 
-  @classmethod
   def menu(self):
     while True:
       tool=tools()
@@ -180,48 +180,47 @@ class main:
       logo.menu(total)
       cmd=input(f"{blue}Tool-X{nc}@{blue}space {yellow}$ {nc}")
       if cmd == "1":
-        self.install_tools(self)
+        self.install_tools()
         break
       elif cmd == "2":
-        self.category(self)
+        self.category()
         break
       elif cmd == "3":
-        self.update(self)
+        self.update()
         break
       elif cmd == "4":
-        self.about(self)
+        self.about()
         break
-      elif cmd=="x" or cmd=="X" or cmd=="exit":
+      elif cmd == "x" or cmd == "X" or cmd == "exit":
         os.system("clear")
         logo.exit()
         break
-      elif cmd=="rm -t" or cmd=="rm -T" or cmd=="uninstall tool-x" or cmd=="unistall Tool-X":
+      elif cmd=="rm -t" or cmd=="rm -T" or cmd=="uninstall tool-x" or cmd=="uninstall Tool-X":
         system=sys()
-        if system.sudo:
-          os.system(system.sudo+" rm -rf "+system.bin+"/Tool-X")
-          os.system(system.sudo+" rm -rf "+system.bin+"/toolx")
-          os.system(system.sudo+" rm -rf "+system.conf_dir+"/Tool-X")
-        else:
-          os.system("rm -rf "+system.bin+"/Tool-X")
-          os.system("rm -rf "+system.bin+"/toolx")
-          os.system("rm -rf "+system.conf_dir+"/Tool-X")
+        system.run(["rm", "-rf", system.bin+"/Tool-X"])
+        system.run(["rm", "-rf", system.bin+"/toolx"])
+        system.run(["rm", "-rf", system.conf_dir+"/Tool-X"])
         os.system("clear")
         logo.exit()
         break
       else:
-        print(f"\007{red}Sorry,{violate} '{cmd}' {blue}: {red}invalid input !!{nc}")
+        print(f"\007{red}Sorry,{violet} '{cmd}' {blue}: {red}invalid input !!{nc}")
         sleep(1)
 
 class tools:
-  data=None
-  names=None
-  category=None
-  category_data=None
   def __init__(self):
     system=sys()
-    with open(system.conf_dir+"/Tool-X/core/data.json") as data_file:
+    # Prefer the installed system path; fall back to the local core/ dir for
+    # development / in-place execution.
+    data_path = system.conf_dir+"/Tool-X/core/data.json"
+    cat_path = system.conf_dir+"/Tool-X/core/cat.json"
+    if not os.path.exists(data_path):
+        data_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "core", "data.json"))
+    if not os.path.exists(cat_path):
+        cat_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "core", "cat.json"))
+    with open(data_path) as data_file:
       self.data=json.load(data_file)
-    with open(system.conf_dir+"/Tool-X/core/cat.json") as cat_file:
+    with open(cat_path) as cat_file:
       self.category_data=json.load(cat_file)
     self.names=list(self.data.keys())
     self.category=list(self.category_data.keys())
@@ -239,10 +238,7 @@ class tools:
           if os.path.exists(system.bin+"/"+dep):
             pass
           else:
-            if system.sudo != None:
-              os.system(system.sudo+" "+system.pac+" install "+dep+" -y")
-            else:
-              os.system(system.pac+" install "+dep+" -y")
+            system.run([system.pac, "install", dep, "-y"])
 
       if package_manager=="package_manager":
         if os.path.exists(system.bin+"/"+package_name):
@@ -250,10 +246,7 @@ class tools:
           logo.already_installed(name)
           tmp=input(f"{blue}Tool-X{nc}@{blue}space {yellow}$ {nc}")
         else:
-          if system.sudo != None:
-            os.system(system.sudo+" "+system.pac+" install "+package_name+" -y")
-          else:
-            os.system(system.pac+" install "+package_name+" -y")
+          system.run([system.pac, "install", package_name, "-y"])
           # check tool is installed or not
           if os.path.exists(system.bin+"/"+package_name):
             os.system("clear")
@@ -270,10 +263,7 @@ class tools:
           logo.already_installed(name)
           tmp=input(f"{blue}Tool-X{nc}@{blue}space {yellow}$ {nc}")
         else:
-          if system.sudo != None:
-            os.system(system.sudo+" git clone "+url+" "+system.home+"/"+package_name)
-          else:
-            os.system("git clone "+url+" "+system.home+"/"+package_name)
+          system.run(["git", "clone", url, system.home+"/"+package_name])
           # check tool is installed or not
           if os.path.exists(system.home+"/"+package_name):
             os.system("clear")
@@ -290,10 +280,7 @@ class tools:
           logo.already_installed(name)
           tmp=input(f"{blue}Tool-X{nc}@{blue}space {yellow}$ {nc}")
         else:
-          if system.sudo != None:
-            os.system(system.sudo+" wget "+url+" -o "+system.home+"/"+package_name)
-          else:
-            os.system("wget "+url+" -o "+system.home+"/"+package_name)
+          system.run(["wget", url, "-O", system.home+"/"+package_name])
           # check tool is installed or not
           if os.path.exists(system.home+"/"+package_name):
             os.system("clear")
@@ -310,10 +297,7 @@ class tools:
           logo.already_installed(name)
           tmp=input(f"{blue}Tool-X{nc}@{blue}space {yellow}$ {nc}")
         else:
-          if system.sudo != None:
-            os.system(system.sudo+" curl "+url+" -o "+system.home+"/"+package_name)
-          else:
-            os.system("curl "+url+" -o "+system.home+"/"+package_name)
+          system.run(["curl", "-L", url, "-o", system.home+"/"+package_name])
           # check tool is installed or not
           if os.path.exists(system.home+"/"+package_name):
             os.system("clear")

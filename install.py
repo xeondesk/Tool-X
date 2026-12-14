@@ -24,13 +24,13 @@ class tool:
           if os.path.exists(system.conf_dir+"/Tool-X"):
             pass
           else:
-            os.system(system.sudo+" mkdir "+system.conf_dir+"/Tool-X")
-          os.system(system.sudo+" cp -r modules core Tool-X.py "+system.conf_dir+"/Tool-X")
-          os.system(system.sudo+" cp -r core/Tool-X "+system.bin)
-          os.system(system.sudo+" cp -r core/toolx "+system.bin)
-          os.system(system.sudo+" chmod +x "+system.bin+"/Tool-X")
-          os.system(system.sudo+" chmod +x "+system.bin+"/toolx")
-          os.system("cd .. && "+system.sudo+" rm -rf Tool-X")
+            system.run(["mkdir", system.conf_dir+"/Tool-X"])
+          system.run(["cp", "-r", "modules", "core", "Tool-X.py", system.conf_dir+"/Tool-X"])
+          system.run(["cp", "-r", "core/Tool-X", system.bin])
+          system.run(["cp", "-r", "core/toolx", system.bin])
+          system.run(["chmod", "+x", system.bin+"/Tool-X"])
+          system.run(["chmod", "+x", system.bin+"/toolx"])
+          system.run(["rm", "-rf", "Tool-X"], cwd="..")
           if os.path.exists(system.bin+"/Tool-X") and os.path.exists(system.conf_dir+"/Tool-X"):
             os.system("clear")
             logo.ins_sc()
@@ -45,13 +45,13 @@ class tool:
           if os.path.exists(system.conf_dir+"/Tool-X"):
             pass
           else:
-            os.system("mkdir "+system.conf_dir+"/Tool-X")
-          os.system("cp -r modules core Tool-X.py "+system.conf_dir+"/Tool-X")
-          os.system("cp -r core/Tool-X "+system.bin)
-          os.system("cp -r core/toolx "+system.bin)
-          os.system("chmod +x "+system.bin+"/Tool-X")
-          os.system("chmod +x "+system.bin+"/toolx")
-          os.system("cd .. && rm -rf Tool-X")
+            system.run(["mkdir", system.conf_dir+"/Tool-X"], use_sudo=False)
+          system.run(["cp", "-r", "modules", "core", "Tool-X.py", system.conf_dir+"/Tool-X"], use_sudo=False)
+          system.run(["cp", "-r", "core/Tool-X", system.bin], use_sudo=False)
+          system.run(["cp", "-r", "core/toolx", system.bin], use_sudo=False)
+          system.run(["chmod", "+x", system.bin+"/Tool-X"], use_sudo=False)
+          system.run(["chmod", "+x", system.bin+"/toolx"], use_sudo=False)
+          system.run(["rm", "-rf", "Tool-X"], cwd="..", use_sudo=False)
           if os.path.exists(system.bin+"/Tool-X") and os.path.exists(system.conf_dir+"/Tool-X"):
             os.system("clear")
             logo.ins_sc()

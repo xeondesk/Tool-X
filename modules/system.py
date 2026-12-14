@@ -1,10 +1,9 @@
 import os
 import sys
-try:
-  import requests
-except:
-  os.system("pip install requests")
-  os.system("pip3 install requests")
+import subprocess
+
+import requests
+
 
 class sys:
   pac=None
@@ -96,9 +95,28 @@ class sys:
       self.bin="/sbin"
       self.pac="apk"
 
-  def connection(self):
+  def run(self, args, use_sudo=True, cwd=None, shell=False):
+    """Run a command without a shell (subprocess). Prepends sudo when available."""
+    cmd = list(args)
+    if use_sudo and self.sudo and not shell:
+      cmd = [self.sudo] + cmd
+    return subprocess.run(cmd, check=False, cwd=cwd, shell=shell)
+
+  def origin_url(self):
+    """Return the git remote 'origin' URL, or None if not available."""
     try:
-      if requests.get("https://www.google.com").ok:
-        return True
-    except:
+      r = subprocess.run(["git", "config", "--get", "remote.origin.url"],
+                         capture_output=True, text=True, check=False)
+      if r.returncode == 0 and r.stdout.strip():
+        return r.stdout.strip()
+    except (FileNotFoundError, subprocess.SubprocessError):
+      pass
+    return None
+
+  def connection(self, timeout=5):
+    """Return True if a network connection is available."""
+    try:
+      r = requests.get("https://www.google.com", timeout=timeout)
+      return r.ok
+    except requests.RequestException:
       return False
