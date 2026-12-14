@@ -1,20 +1,70 @@
-name: Update Versions
+name: Update Tool Versions
+
 on:
   schedule:
     - cron: "0 3 * * 0" # Every Sunday at 3 AM
   workflow_dispatch:
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
-      - run: pip install -r requirements.txt
-      - run: python scripts/enhance_tools_git.py
-      - uses: stefanzweifel/git-auto-commit-action@v5
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Enhance tool versions (fetch GitHub/GitLab metadata)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/enhance_tools_git.py
+
+      - name: Validate updated catalog
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+
+          data_file = "core/data.json"
+          cat_file = "core/cat.json"
+
+          with open(data_file, encoding="utf-8") as f:
+              data = json.load(f)
+          with open(cat_file, encoding="utf-8") as f:
+              cat = json.load(f)
+
+          errors = []
+          cat_keys = set(cat.keys())
+          slug_re = re.compile(r"^[a-z0-9_]+$")
+
+          for key, item in data.items():
+              cats = item.get("category", [])
+              if not isinstance(cats, list) or not cats:
+                  errors.append(f"{key}: 'category' must be a non-empty list")
+                  continue
+              for c in cats:
+                  if c not in cat_keys:
+                      errors.append(f"{key}: category '{c}' not defined in cat.json")
+                  if not slug_re.match(c):
+                      errors.append(f"{key}: category '{c}' is not a lowercase snake_case slug")
+
+          if errors:
+              print("VALIDATION ERRORS:")
+              for e in errors[:50]:
+                  print(f"  - {e}")
+              sys.exit(1)
+
+          print(f"VALIDATION OK: {len(data)} tools, {len(cat_keys)} categories")
+          PY
+
+      - name: Commit changes if any
+        uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Auto-update tool versions"
-
+          branch: main

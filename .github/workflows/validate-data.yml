@@ -1,0 +1,90 @@
+name: Validate Tool Catalog
+
+on:
+  push:
+    paths:
+      - "core/data.json"
+      - "core/cat.json"
+      - "scripts/normalize_catalog.py"
+      - "tests/test_toolx.py"
+  pull_request:
+    paths:
+      - "core/data.json"
+      - "core/cat.json"
+      - "scripts/normalize_catalog.py"
+      - "tests/test_toolx.py"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Compile-check all Python files
+        run: |
+          python3 -m py_compile Tool-X.py install.py modules/*.py scripts/*.py tests/*.py
+
+      - name: Validate core/data.json structure
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+
+          data_file = "core/data.json"
+          cat_file = "core/cat.json"
+
+          with open(data_file, encoding="utf-8") as f:
+              data = json.load(f)
+          with open(cat_file, encoding="utf-8") as f:
+              cat = json.load(f)
+
+          errors = []
+          cat_keys = set(cat.keys())
+          slug_re = re.compile(r"^[a-z0-9_]+$")
+
+          if not isinstance(data, dict) or not data:
+              errors.append("data.json must be a non-empty object")
+              sys.exit(1)
+
+          for key, item in data.items():
+              if not isinstance(item, dict):
+                  errors.append(f"{key}: entry is not an object")
+                  continue
+              for field in ("name", "package_name", "version", "category", "url", "package_manager", "dependency"):
+                  if field not in item:
+                      errors.append(f"{key}: missing field '{field}'")
+              cats = item.get("category", [])
+              if not isinstance(cats, list) or not cats:
+                  errors.append(f"{key}: 'category' must be a non-empty list")
+                  continue
+              for c in cats:
+                  if c not in cat_keys:
+                      errors.append(f"{key}: category '{c}' not defined in cat.json")
+                  if not slug_re.match(c):
+                      errors.append(f"{key}: category '{c}' is not a lowercase snake_case slug")
+              if len(cats) != len(set(cats)):
+                  errors.append(f"{key}: duplicate categories")
+
+          if errors:
+              print("VALIDATION ERRORS:")
+              for e in errors[:50]:
+                  print(f"  - {e}")
+              if len(errors) > 50:
+                  print(f"  ... and {len(errors) - 50} more")
+              sys.exit(1)
+
+          print(f"VALIDATION OK: {len(data)} tools, {len(cat_keys)} categories, all valid")
+          PY
+
+      - name: Run test suite
+        run: |
+          pytest tests/
