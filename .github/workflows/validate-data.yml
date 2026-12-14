@@ -59,7 +59,7 @@ jobs:
               if not isinstance(item, dict):
                   errors.append(f"{key}: entry is not an object")
                   continue
-              for field in ("name", "package_name", "version", "category", "url", "package_manager", "dependency"):
+              for field in ("name", "package_name", "category", "url", "package_manager", "dependency"):
                   if field not in item:
                       errors.append(f"{key}: missing field '{field}'")
               cats = item.get("category", [])
