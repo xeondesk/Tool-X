@@ -5412,5 +5412,62 @@
       "git"
     ],
     "archived": false
+  },
+  "Nuclei": {
+    "name": "Nuclei",
+    "package_name": "nuclei",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner"
+    ],
+    "url": "https://github.com/projectdiscovery/nuclei.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "Vega": {
+    "name": "Vega",
+    "package_name": "Vega",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/bugsub/vega.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "java"
+    ]
+  },
+  "Arachni": {
+    "name": "Arachni",
+    "package_name": "arachni",
+    "version": "1.5.1",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/Arachni/arachni.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "ruby"
+    ]
+  },
+  "Retire.js": {
+    "name": "Retire.js",
+    "package_name": "retire.js",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner"
+    ],
+    "url": "https://github.com/retirejs/retire.js.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "nodejs"
+    ]
   }
 }
