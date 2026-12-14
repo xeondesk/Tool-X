@@ -173,11 +173,15 @@ class ToolXCatalog:
 
     # -- install / uninstall -----------------------------------------------
 
-    def install_tool(self, name: str) -> dict[str, Any]:
+    def install_tool(self, name: str, dry_run: bool = False) -> dict[str, Any]:
         """Install a tool via Tool-X's existing install logic.
 
-        Delegates to modules.menu.tools.install if importable; otherwise
-        returns a descriptive error.
+        Args:
+            name: Tool name (catalog key)
+            dry_run: If True, validate but do not install
+
+        Returns:
+            dict with ok, name, message, and optional fields
         """
         item = self.data.get(name)
         if not item:
@@ -187,14 +191,33 @@ class ToolXCatalog:
             return {"ok": False, "error": f"Tool '{name}' is already installed",
                     "already_installed": True}
 
+        if dry_run:
+            return {
+                "ok": True,
+                "name": name,
+                "dry_run": True,
+                "message": f"Would install '{name}'",
+                "package_manager": item.get("package_manager"),
+                "dependencies": item.get("dependency", []),
+                "url": item.get("url"),
+            }
+
         try:
             # Import lazily so the MCP server can start without a full
             # Tool-X installation (data.json only).
             from modules.menu import tools  # type: ignore
             t = tools()
             t.install(name)
-            return {"ok": True, "name": name,
-                    "message": f"Install requested for '{name}'"}
+
+            # Verify installation actually happened
+            if self.is_installed(name):
+                return {"ok": True, "name": name,
+                        "message": f"Installed '{name}' successfully",
+                        "installed": True}
+            else:
+                return {"ok": False, "name": name,
+                        "error": f"Install of '{name}' completed but binary not found",
+                        "installed": False}
         except Exception as exc:  # pragma: no cover - runtime install path
             return {"ok": False, "name": name,
                     "error": str(exc)}
@@ -341,6 +364,8 @@ class ToolXMCPServer:
                         "properties": {
                             "name": {"type": "string",
                                      "description": "Tool name (catalog key)"},
+                            "dry_run": {"type": "boolean",
+                                        "description": "Validate without installing"},
                         },
                         "required": ["name"],
                         "additionalProperties": False,
@@ -409,7 +434,11 @@ class ToolXMCPServer:
                 ])
 
             if name == "install_tool":
-                result = cat.install_tool(arguments["name"])
+                result = await asyncio.to_thread(
+                    cat.install_tool,
+                    arguments["name"],
+                    dry_run=arguments.get("dry_run", False),
+                )
                 return CallToolResult(content=[
                     TextContent(type="text", text=json.dumps(result, indent=2))
                 ])

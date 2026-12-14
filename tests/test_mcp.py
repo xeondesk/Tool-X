@@ -151,6 +151,124 @@ def test_catalog_uninstall_tool_not_found():
     assert "not found" in result["error"]
 
 
+def test_catalog_install_tool_dry_run():
+    """dry_run=True should validate without installing."""
+    cat = ToolXCatalog()
+    first_key = next(iter(cat.data))
+    result = cat.install_tool(first_key, dry_run=True)
+    assert result["ok"] is True
+    assert result["dry_run"] is True
+    assert "Would install" in result["message"]
+    assert "package_manager" in result
+    assert "dependencies" in result
+
+
+def test_catalog_install_tool_with_mocked_menu(monkeypatch):
+    """install_tool should delegate to modules.menu.tools.install."""
+    cat = ToolXCatalog()
+    first_key = next(iter(cat.data))
+
+    # Mock the tools class so no actual installation happens
+    class FakeTools:
+        def install(self, name):
+            pass  # no-op
+
+    import modules.menu as menu_mod
+    monkeypatch.setattr(menu_mod, "tools", FakeTools, raising=False)
+
+    # Simulate: not installed before, installed after
+    call_count = [0]
+
+    def mock_is_installed(n):
+        call_count[0] += 1
+        return call_count[0] > 1
+
+    monkeypatch.setattr(cat, "is_installed", mock_is_installed, raising=False)
+
+    result = cat.install_tool(first_key)
+    assert result["ok"] is True
+    assert result["name"] == first_key
+    assert result["installed"] is True
+
+
+def test_mcp_call_tool_install_tool_dry_run():
+    """MCP tools/call for install_tool with dry_run=True."""
+    import asyncio
+
+    server = ToolXMCPServer()
+
+    async def _run():
+        entry = server.server._request_handlers["tools/call"]
+        handler = entry.handler
+        from mcp.types import CallToolRequestParams
+
+        class FakeRequest:
+            params = CallToolRequestParams(
+                name="install_tool",
+                arguments={"name": "nmap", "dry_run": True},
+            )
+
+        return await handler(FakeRequest())
+
+    result = asyncio.run(_run())
+    text = result.content[0].text if result.content else ""
+    data = json.loads(text)
+    assert data["ok"] is True
+    assert data["dry_run"] is True
+    assert data["name"] == "nmap"
+
+
+def test_mcp_call_tool_install_tool_not_found():
+    """MCP tools/call for install_tool with nonexistent tool."""
+    import asyncio
+
+    server = ToolXMCPServer()
+
+    async def _run():
+        entry = server.server._request_handlers["tools/call"]
+        handler = entry.handler
+        from mcp.types import CallToolRequestParams
+
+        class FakeRequest:
+            params = CallToolRequestParams(
+                name="install_tool",
+                arguments={"name": "nonexistent-tool-xyz"},
+            )
+
+        return await handler(FakeRequest())
+
+    result = asyncio.run(_run())
+    text = result.content[0].text if result.content else ""
+    data = json.loads(text)
+    assert data["ok"] is False
+    assert "not found" in data["error"]
+
+
+def test_mcp_call_tool_get_tool_info():
+    """MCP tools/call for get_tool_info."""
+    import asyncio
+
+    server = ToolXMCPServer()
+
+    async def _run():
+        entry = server.server._request_handlers["tools/call"]
+        handler = entry.handler
+        from mcp.types import CallToolRequestParams
+
+        class FakeRequest:
+            params = CallToolRequestParams(
+                name="get_tool_info",
+                arguments={"name": "nmap"},
+            )
+
+        return await handler(FakeRequest())
+
+    result = asyncio.run(_run())
+    text = result.content[0].text if result.content else ""
+    data = json.loads(text)
+    assert data["name"] == "nmap"
+
+
 def test_mcp_server_without_sdk(monkeypatch):
     """ToolXMCPServer should still construct when mcp is missing."""
     # Force _MCP_AVAILABLE False by importing the stub path
