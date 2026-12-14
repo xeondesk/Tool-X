@@ -1,0 +1,43 @@
+name: MCP Server CI
+
+on:
+  push:
+    paths:
+      - "modules/mcp_server.py"
+      - "mcp_server.py"
+      - "tests/test_mcp.py"
+      - "core/data.json"
+      - "core/cat.json"
+      - "requirements.txt"
+  pull_request:
+    paths:
+      - "modules/mcp_server.py"
+      - "mcp_server.py"
+      - "tests/test_mcp.py"
+      - "core/data.json"
+      - "core/cat.json"
+      - "requirements.txt"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Compile-check all Python files
+        run: |
+          python3 -m py_compile Tool-X.py install.py modules/*.py scripts/*.py tests/*.py
+
+      - name: Run test suite
+        run: |
+          pytest tests/
