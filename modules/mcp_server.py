@@ -120,8 +120,13 @@ class ToolXCatalog:
 
     def search_tools(self, query: str,
                      category: str | None = None) -> list[dict[str, Any]]:
+        """Search tools by keyword and/or category.
+
+        Results are ranked: exact name match first, then tools in the
+        requested category, then keyword matches.
+        """
         q = query.lower()
-        results: list[dict[str, Any]] = []
+        results: list[tuple[int, dict[str, Any]]] = []
         for key, item in self.data.items():
             if category and category not in item.get("category", []):
                 continue
@@ -131,9 +136,21 @@ class ToolXCatalog:
                 " ".join(item.get("category", [])),
                 item.get("url", "") or "",
             ]).lower()
-            if q in haystack:
-                results.append({"name": key, **item})
-        return results
+            if q not in haystack:
+                continue
+            # Relevance score: lower = more relevant
+            score = 0
+            if key.lower() == q or item.get("name", "").lower() == q:
+                score = 0  # exact name match
+            elif category and category in item.get("category", []):
+                score = 1  # category match
+            elif q in key.lower() or q in item.get("name", "").lower():
+                score = 2  # keyword in name
+            else:
+                score = 3  # keyword elsewhere
+            results.append((score, {"name": key, **item}))
+        results.sort(key=lambda x: (x[0], x[1]["name"].lower()))
+        return [item for _, item in results]
 
     # -- install state ------------------------------------------------------
 

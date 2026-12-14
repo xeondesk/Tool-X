@@ -76,6 +76,17 @@ def test_search_tools_category_filter():
         assert "vulnerability_scanner" in t["category"]
 
 
+def test_search_tools_relevance_ranking():
+    """Exact name matches should rank before category/keyword matches."""
+    cat = ToolXCatalog()
+    # Find a tool with a unique name that's also a substring of others
+    results = cat.search_tools("sqlmap")
+    assert len(results) > 0
+    # First result should be the exact match
+    assert results[0]["name"].lower() == "sqlmap"
+
+
+
 def test_is_installed_and_list_installed():
     cat = ToolXCatalog()
     # is_installed returns bool (may be False in CI)

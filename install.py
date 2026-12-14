@@ -28,8 +28,10 @@ class tool:
           system.run(["cp", "-r", "modules", "core", "Tool-X.py", system.conf_dir+"/Tool-X"])
           system.run(["cp", "-r", "core/Tool-X", system.bin])
           system.run(["cp", "-r", "core/toolx", system.bin])
+          system.run(["cp", "mcp_server.py", system.bin+"/toolx-mcp"])
           system.run(["chmod", "+x", system.bin+"/Tool-X"])
           system.run(["chmod", "+x", system.bin+"/toolx"])
+          system.run(["chmod", "+x", system.bin+"/toolx-mcp"])
           system.run(["rm", "-rf", "Tool-X"], cwd="..")
           if os.path.exists(system.bin+"/Tool-X") and os.path.exists(system.conf_dir+"/Tool-X"):
             os.system("clear")
@@ -49,8 +51,10 @@ class tool:
           system.run(["cp", "-r", "modules", "core", "Tool-X.py", system.conf_dir+"/Tool-X"], use_sudo=False)
           system.run(["cp", "-r", "core/Tool-X", system.bin], use_sudo=False)
           system.run(["cp", "-r", "core/toolx", system.bin], use_sudo=False)
+          system.run(["cp", "mcp_server.py", system.bin+"/toolx-mcp"], use_sudo=False)
           system.run(["chmod", "+x", system.bin+"/Tool-X"], use_sudo=False)
           system.run(["chmod", "+x", system.bin+"/toolx"], use_sudo=False)
+          system.run(["chmod", "+x", system.bin+"/toolx-mcp"], use_sudo=False)
           system.run(["rm", "-rf", "Tool-X"], cwd="..", use_sudo=False)
           if os.path.exists(system.bin+"/Tool-X") and os.path.exists(system.conf_dir+"/Tool-X"):
             os.system("clear")
