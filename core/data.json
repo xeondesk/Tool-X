@@ -5646,5 +5646,338 @@
     "dependency": [
       "git"
     ]
+  },
+  "wapiti": {
+    "name": "Wapiti",
+    "package_name": "wapiti",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/wapiti-scanner/wapiti.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "owasp-mantis": {
+    "name": "OWASP Mantis",
+    "package_name": "mantis",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/OWASP/mantis.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "grendel-scan": {
+    "name": "Grendel-Scan",
+    "package_name": "grendel-scan",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/grendelscan/grendel-scan.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "java"
+    ]
+  },
+  "nosqlmap": {
+    "name": "noSQLMap",
+    "package_name": "nosqlmap",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/tcstool/NoSQLMap.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "droopescan": {
+    "name": "Droopescan",
+    "package_name": "droopescan",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/droopebox/droopescan.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "zenmap": {
+    "name": "Zenmap",
+    "package_name": "zenmap",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "information_gathering"
+    ],
+    "url": "https://github.com/nmap/nmap.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "sparta": {
+    "name": "SPARTA",
+    "package_name": "sparta",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "information_gathering"
+    ],
+    "url": "https://github.com/secforce/sparta.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "snmpwalk": {
+    "name": "SNMPWalk",
+    "package_name": "snmpwalk",
+    "version": "latest",
+    "category": [
+      "information_gathering"
+    ],
+    "url": "https://github.com/roadrunner2/snmpwalk.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "mdk3": {
+    "name": "MDK3",
+    "package_name": "mdk3",
+    "version": "latest",
+    "category": [
+      "wireless_testing"
+    ],
+    "url": "https://github.com/avongrin/mdk3.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "hashid": {
+    "name": "HashID",
+    "package_name": "hashid",
+    "version": "latest",
+    "category": [
+      "password_attack"
+    ],
+    "url": "https://github.com/psypanda/hashID.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "sleuthkit": {
+    "name": "Sleuth Kit",
+    "package_name": "sleuthkit",
+    "version": "latest",
+    "category": [
+      "forensics_tools"
+    ],
+    "url": "https://github.com/sleuthkit/sleuthkit.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "scalpel": {
+    "name": "Scalpel",
+    "package_name": "scalpel",
+    "version": "latest",
+    "category": [
+      "forensics_tools"
+    ],
+    "url": "https://github.com/sleuthkit/scalpel.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "apktool": {
+    "name": "APKTool",
+    "package_name": "apktool",
+    "version": "latest",
+    "category": [
+      "mobile_security"
+    ],
+    "url": "https://github.com/iBotPeaches/Apktool.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "java"
+    ]
+  },
+  "dex2jar": {
+    "name": "dex2jar",
+    "package_name": "dex2jar",
+    "version": "latest",
+    "category": [
+      "mobile_security"
+    ],
+    "url": "https://github.com/pxb1988/dex2jar.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "jadx": {
+    "name": "jadx",
+    "package_name": "jadx",
+    "version": "latest",
+    "category": [
+      "mobile_security"
+    ],
+    "url": "https://github.com/skylot/jadx.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "java"
+    ]
+  },
+  "maltego": {
+    "name": "Maltego",
+    "package_name": "maltego",
+    "version": "latest",
+    "category": [
+      "information_gathering"
+    ],
+    "url": "https://github.com/maltego/maltego.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "java"
+    ]
+  },
+  "shodan": {
+    "name": "Shodan",
+    "package_name": "shodan",
+    "version": "latest",
+    "category": [
+      "information_gathering"
+    ],
+    "url": "https://github.com/achillean/shodan-python.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "censys": {
+    "name": "Censys",
+    "package_name": "censys",
+    "version": "latest",
+    "category": [
+      "information_gathering"
+    ],
+    "url": "https://github.com/censys/censys-python.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "wireshark": {
+    "name": "Wireshark",
+    "package_name": "wireshark",
+    "version": "latest",
+    "category": [
+      "sniffing_spoofing"
+    ],
+    "url": "https://github.com/wireshark/wireshark.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "tshark": {
+    "name": "TShark",
+    "package_name": "tshark",
+    "version": "latest",
+    "category": [
+      "sniffing_spoofing"
+    ],
+    "url": "https://github.com/wireshark/wireshark.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "ettercap": {
+    "name": "Ettercap",
+    "package_name": "ettercap",
+    "version": "latest",
+    "category": [
+      "sniffing_spoofing"
+    ],
+    "url": "https://github.com/Ettercap/ettercap.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "weevely": {
+    "name": "Weevely",
+    "package_name": "weevely",
+    "version": "latest",
+    "category": [
+      "maintaining_access",
+      "web_hacking"
+    ],
+    "url": "https://github.com/emposha/weevely3.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "pentestmonkey": {
+    "name": "PentestMonkey PHP Reverse Shell",
+    "package_name": "php-reverse-shell",
+    "version": "latest",
+    "category": [
+      "maintaining_access",
+      "web_hacking"
+    ],
+    "url": "https://github.com/pentestmonkey/php-reverse-shell.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "proxychains": {
+    "name": "Proxychains",
+    "package_name": "proxychains",
+    "version": "latest",
+    "category": [
+      "privacy_anonymization"
+    ],
+    "url": "https://github.com/rofl0r/proxychains-ng.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
   }
 }
