@@ -5469,5 +5469,182 @@
       "git",
       "nodejs"
     ]
+  },
+  "Burp Suite Community": {
+    "name": "Burp Suite Community",
+    "package_name": "burpsuite",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/PortSwigger/burp-community-extensions.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "java"
+    ]
+  },
+  "ffuf": {
+    "name": "ffuf",
+    "package_name": "ffuf",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/ffuf/ffuf.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "golang"
+    ]
+  },
+  "Dirsearch": {
+    "name": "Dirsearch",
+    "package_name": "dirsearch",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/maurosoria/dirsearch.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "Feroxbuster": {
+    "name": "Feroxbuster",
+    "package_name": "feroxbuster",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "web_hacking"
+    ],
+    "url": "https://github.com/epi052/feroxbuster.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "golang"
+    ]
+  },
+  "Unicornscan": {
+    "name": "Unicornscan",
+    "package_name": "unicornscan",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "information_gathering"
+    ],
+    "url": "https://github.com/gossamer-theband/unicornscan.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "gcc",
+      "make"
+    ]
+  },
+  "ZMap": {
+    "name": "ZMap",
+    "package_name": "zmap",
+    "version": "latest",
+    "category": [
+      "vulnerability_scanner",
+      "information_gathering"
+    ],
+    "url": "https://github.com/zmap/zmap.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "gcc",
+      "make"
+    ]
+  },
+  "John the Ripper": {
+    "name": "John the Ripper",
+    "package_name": "john",
+    "version": "latest",
+    "category": [
+      "password_attack"
+    ],
+    "url": "https://github.com/openwall/john.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "gcc",
+      "make",
+      "openssl"
+    ]
+  },
+  "Medusa": {
+    "name": "Medusa",
+    "package_name": "medusa",
+    "version": "latest",
+    "category": [
+      "password_attack"
+    ],
+    "url": "https://github.com/jmk-foofus/medusa.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "Searchsploit": {
+    "name": "Searchsploit",
+    "package_name": "searchsploit",
+    "version": "latest",
+    "category": [
+      "exploitation_tools",
+      "information_gathering"
+    ],
+    "url": "https://github.com/offensive-security/exploitdb.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
+  },
+  "Autopsy": {
+    "name": "Autopsy",
+    "package_name": "autopsy",
+    "version": "latest",
+    "category": [
+      "forensics_tools"
+    ],
+    "url": "https://github.com/sleuthkit/autopsy.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "java"
+    ]
+  },
+  "Drozer": {
+    "name": "Drozer",
+    "package_name": "drozer",
+    "version": "latest",
+    "category": [
+      "mobile_security"
+    ],
+    "url": "https://github.com/MWRLabs/drozer.git",
+    "package_manager": "git",
+    "dependency": [
+      "git",
+      "python"
+    ]
+  },
+  "SET (Social-Engineer Toolkit)": {
+    "name": "SET (Social-Engineer Toolkit)",
+    "package_name": "setoolkit",
+    "version": "latest",
+    "category": [
+      "social_engineering"
+    ],
+    "url": "https://github.com/trustedsec/social-engineer-toolkit.git",
+    "package_manager": "git",
+    "dependency": [
+      "git"
+    ]
   }
 }
